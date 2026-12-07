@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capa'Droit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study companion, calm and encouraging, never childish
+   IDEA a red Code civil with colour post-it tabs, white bristol index cards and fluo highlighters
+   PICTURE today's quiz as a large ruled bristol card with its red margin, beside a streak calendar
+   COLOUR white ground, Code red band #a3121a, one post-it shade per chapter, fluo green/pink to mark answers
+   TYPE Source Serif 4 for titles and article quotes + Inter for the interface
+   LAYOUT laptop: red band with tabs, quiz card 2/3 + streak 1/3, chapter tabs below; phone: card, streak, chapters stacked */
+:root{--bg:#fff;--ink:#16181d;--mut:#596070;--line:#e3e5ea;--soft:#f3f4f7;--card:#fff;--red:#b3141c;--band:#a3121a;--rule:#d9e7f7;--margin:#f0a3a7;--ok:#11743c;--ko:#b3141c;--fok:#b9f36e;--fko:#ffa6c9;--fluo:#ffe94a;--hlp:#ffe94a}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#596070,#a5abb8);--line:light-dark(#e3e5ea,#2a2e37);--soft:light-dark(#f3f4f7,#1e222a);--card:light-dark(#ffffff,#191c22);--red:light-dark(#b3141c,#ff6b72);--rule:light-dark(#d9e7f7,#243041);--margin:light-dark(#f0a3a7,#6b2a30);--ok:light-dark(#11743c,#53d98d);--ko:light-dark(#b3141c,#ff7d84);--hlp:light-dark(#ffe94a,#5e5418)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px;text-decoration:none;color:inherit}
+.btn.primary{background:var(--band);border-color:var(--band);color:#fff;box-shadow:0 3px 0 #6d0b11}
+.btn.primary:active{transform:translateY(3px);box-shadow:none}
+.btn:disabled{opacity:.5;cursor:default}
+.muted{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding-top:18px}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:14px}
+.brand svg{width:42px;height:42px;flex:none}
+.brand h1{font-size:clamp(26px,4vw,34px);color:#fff}
+.brand p{margin:2px 0 0;color:#ffd6d8;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:10px 10px 0 0;background:var(--pc);color:#15171c;font-weight:600;font-size:15px;text-decoration:none;transform:translateY(5px);transition:transform .15s}
+.tabs a:hover{transform:translateY(2px)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);transform:none}
+.tabs .n{background:var(--band);color:#fff;border-radius:99px;font-size:12px;padding:0 7px;line-height:20px}
+@media(max-width:600px){.tabs a{padding:10px 12px;font-size:14px}.brand p{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true" fill="#fff"><circle cx="24" cy="8" r="3.4"/><rect x="22.6" y="9" width="2.8" height="28" rx="1.4"/><rect x="8" y="12" width="32" height="2.8" rx="1.4"/><path d="M11 14 4 27h14zM37 14l-7 13h14z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M3 27a8 4.5 0 0 0 16 0zM29 27a8 4.5 0 0 0 16 0z"/><rect x="15" y="37" width="18" height="3.4" rx="1.7"/></svg>
+      <div><h1>Capa'Droit</h1><p>Les bases du droit, quelques minutes par jour</p></div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#aujourdhui" style="--pc:#ffd36b">Aujourd'hui</a>
+      <a href="#chapitres" style="--pc:#86d6f7">Chapitres</a>
+      <a href="#erreurs" style="--pc:#ffa8c5">Erreurs <span class="n" id="tab-err" hidden></span></a>
+      <a href="#reglages" style="--pc:#b2ea86">Réglages</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.view{padding:clamp(22px,3.5vw,40px) 0 48px}
+.hello{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 20px;margin-bottom:20px}
+.hello h2{font-size:clamp(28px,4vw,40px)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.bristol{position:relative;background-color:var(--card);background-image:linear-gradient(90deg,transparent 46px,var(--margin) 46px,var(--margin) 48px,transparent 48px),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px);border:1px solid var(--line);border-radius:6px;padding:28px 24px 24px 66px;box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(0,0,0,.25)}
+.quizcard h3{font-size:clamp(34px,5vw,48px)}
+.quizcard .lead{margin:10px 0 14px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:600;background:var(--soft)}
+.chip.due{background:#ffe9a8;color:#5a3d00}.chip.new{background:#d6e8ff;color:#0d3a73}
+.aod{margin-top:26px;padding-top:16px;border-top:1px dashed var(--line)}
+.aod b{display:block;font-size:13px;font-weight:600;color:var(--red)}
+.aod q{display:block;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:18px;line-height:1.45;margin:4px 0 8px}
+.linkbtn{background:none;border:0;padding:6px 0;min-height:44px;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.streak{background:var(--soft);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.sk-top{display:flex;align-items:center;gap:12px}
+.sk-top svg{width:46px;height:46px;flex:none}
+.sk-num{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(48px,7vw,64px);font-weight:700;line-height:1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;font-size:12px;text-align:center}
+.cal span{aspect-ratio:1;border-radius:4px;background:var(--card);border:1px solid var(--line)}
+.cal .h{aspect-ratio:auto;background:none;border:0;color:var(--mut);font-weight:600}
+.cal .done{background:var(--band);border-color:var(--band)}
+.cal .now{outline:2px solid var(--ink);outline-offset:1px}
+.cal .fut{opacity:.35}
+.errshort{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:6px;background:#ffe3ec;color:#5c0f2c}
+.errshort .btn{background:#fff;border-color:#f3b6c9;color:#5c0f2c}
+.sec{font-size:clamp(22px,3vw,28px);margin:36px 0 6px}
+.mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ptab{width:42px;height:42px;border-radius:3px;background:var(--pc);color:#15171c;display:grid;place-items:center;font-weight:700;box-shadow:1px 2px 0 rgba(0,0,0,.14);transform:rotate(-3deg)}
+.mrow h4{margin:0 0 6px;font-size:16px}
+.meter{display:flex;align-items:center;gap:10px}
+.mbar{flex:1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:color-mix(in srgb,var(--pc),#000 32%);border-radius:4px;transition:width .6s}
+.pct{font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;width:3.2em;text-align:right}
+@media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}.bristol{padding:22px 18px 20px 58px;background-image:linear-gradient(90deg,transparent 38px,var(--margin) 38px,var(--margin) 40px,transparent 40px),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px)}}
+@media(max-width:480px){.mrow .btn{padding:8px 12px}.mrow .btn span{display:none}}
+</style>
+<main id="app">
+<p class="wrap muted" id="loading" role="status" style="padding-top:32px">Chargement des fiches…</p>
+
+<section class="view" id="v-aujourdhui" hidden>
+  <div class="wrap">
+    <div class="hello"><h2 id="greet">Bonjour !</h2><p class="muted" id="today-date" style="margin:0"></p></div>
+    <div class="tgrid">
+      <article class="bristol quizcard">
+        <h3 id="qd-title">Le Quiz du Jour</h3>
+        <p class="lead" id="qd-meta"></p>
+        <div class="chips"><span class="chip due" id="qd-due"></span><span class="chip new" id="qd-new"></span></div>
+        <button class="btn primary" data-act="daily" id="qd-start">Commencer</button>
+        <div class="aod" id="aod"></div>
+      </article>
+      <aside class="streak" aria-label="Série de jours">
+        <div class="sk-top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="flame" fill="#a3121a" d="M12.6 1.8c.5 3.2 4.9 5.6 4.9 10.6A5.6 5.6 0 0 1 12 18.2a5.6 5.6 0 0 1-5.6-5.6c0-2.4 1.2-4.2 2.6-5.4.1 1.8 1 2.9 2.2 3.4-.9-2.9-.1-6.2 1.4-8.8z"/><path fill="#ffd36b" d="M12 18.2a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.4-2.6 2-4 .9 1.4 3.6 2.4 3.6 4.2a2.8 2.8 0 0 1-2.8 2.6z"/></svg>
+          <div><div class="sk-num" id="sk-num">0</div><div id="sk-lbl">jour d'affilée</div></div>
+        </div>
+        <p class="muted" id="sk-sub" style="margin:0;font-size:14px"></p>
+        <div class="cal" id="cal" aria-label="Calendrier des cinq dernières semaines"></div>
+      </aside>
+    </div>
+    <div id="errshort"></div>
+    <h3 class="sec">Maîtrise par chapitre</h3>
+    <p class="muted" style="margin:0 0 6px;font-size:14px">Une notion est acquise après quatre bonnes réponses espacées dans le temps.</p>
+    <div id="mastery"></div>
+  </div>
+</section>
+
+<style>
+.ctools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.search{flex:1 1 280px;max-width:460px;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.ccard{position:relative;border:1px solid var(--line);border-radius:6px;padding:26px 20px 18px;background:var(--card)}
+.ccard .ptab{position:absolute;top:-12px;right:18px;width:auto;height:30px;padding:0 12px;font-size:13px}
+.ccard h3{font-size:24px;margin-bottom:4px}
+.ccard .sub{margin:0 0 14px;font-size:14px}
+.stats{font-size:14px;margin:8px 0 14px}
+.cact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+details.fl{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+details.fl summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600;font-size:15px}
+.flist{list-style:none;margin:4px 0 0;padding:0}
+.flist button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;min-height:44px;display:flex;justify-content:space-between;gap:12px}
+.flist small{color:var(--mut);white-space:nowrap}
+.results li button{padding:12px 4px}
+</style>
+<section class="view" id="v-chapitres" hidden>
+  <div class="wrap">
+    <div class="hello"><h2>Chapitres</h2><p class="muted" id="ch-sum" style="margin:0"></p></div>
+    <div class="ctools">
+      <input class="search" id="search" type="search" placeholder="Chercher une fiche : usufruit, PACS, QPC…" aria-label="Chercher une fiche">
+    </div>
+    <div id="chlist"></div>
+  </div>
+</section>
+
+<style>
+.ehead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px;border-radius:6px;background:#ffe3ec;color:#5c0f2c;margin-bottom:18px}
+.ehead strong{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.4vw,30px);display:block;line-height:1.15}
+.elist{list-style:none;margin:0;padding:0}
+.elist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.elist .tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:3px;background:var(--pc);color:#15171c;justify-self:start}
+.elist p{margin:4px 0 0}
+.empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:6px}
+.empty h3{font-size:26px;margin-bottom:8px}
+</style>
+<section class="view" id="v-erreurs" hidden>
+  <div class="wrap">
+    <div class="hello"><h2>Révision des erreurs</h2></div>
+    <div id="errview"></div>
+  </div>
+</section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.panel{border:1px solid var(--line);border-radius:6px;padding:20px;background:var(--card)}
+.panel h3{font-size:22px;margin-bottom:6px}
+.panel p{margin:6px 0 14px;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row input[type=time]{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}
+textarea{width:100%;min-height:110px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font:13px/1.4 ui-monospace,Menlo,monospace}
+.sync{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.sync i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:#9aa1ad}
+.sync.on i{background:var(--ok)}
+</style>
+<section class="view" id="v-reglages" hidden>
+  <div class="wrap">
+    <div class="hello"><h2>Réglages</h2></div>
+    <div class="sgrid">
+      <div class="panel">
+        <h3>Quiz du jour</h3>
+        <p class="muted">Nombre de questions par jour : assez pour progresser, assez court pour tenir le rythme.</p>
+        <div class="seg" id="seg" role="group" aria-label="Questions par jour"></div>
+      </div>
+      <div class="panel">
+        <h3>Rappel quotidien</h3>
+        <p class="muted">Ajoute une alarme récurrente à ton agenda : elle sonnera chaque jour à l'heure choisie.</p>
+        <div class="row">
+          <label for="rh">Heure</label><input type="time" id="rh" value="19:00">
+          <button class="btn" data-act="ics" id="ics-btn">Fichier agenda (.ics)</button>
+          <a class="btn" id="gcal" href="#" target="_blank" rel="noopener">Google Agenda</a>
+        </div>
+        <p class="muted" style="font-size:13px;margin:10px 0 0">Le fichier .ics s'ouvre avec Calendrier (iPhone, Mac) et Outlook.</p>
+      </div>
+      <div class="panel">
+        <h3>Ma progression</h3>
+        <div class="sync" id="sync"><i></i><span>Connexion…</span></div>
+        <p class="muted">Sauvegarde ou transfère ta progression d'un navigateur à l'autre.</p>
+        <div class="row">
+          <button class="btn" data-act="copy">Copier</button>
+          <button class="btn" data-act="export" id="exp-btn">Télécharger (.json)</button>
+        </div>
+        <details style="margin-top:14px"><summary style="cursor:pointer;min-height:40px;font-weight:600">Importer une sauvegarde</summary>
+          <textarea id="imp" placeholder="Colle ici le contenu copié depuis un autre appareil" aria-label="Sauvegarde à importer"></textarea>
+          <button class="btn" data-act="import" style="margin-top:8px">Importer</button>
+        </details>
+        <button class="linkbtn" data-act="reset" style="margin-top:8px">Réinitialiser ma progression</button>
+      </div>
+      <div class="panel">
+        <h3>À propos du contenu</h3>
+        <p class="muted" id="about"></p>
+        <p style="font-size:14px">Outil de révision : seuls les textes publiés font foi. En cas de doute, vérifie dans ton cours et sur <a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener">Légifrance</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.qbar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.qbar .in{max-width:760px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.x{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.prog{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--band);transition:width .4s}
+.cnt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qin{max-width:760px;margin:0 auto;padding:26px 16px 120px}
+.qcard{margin-bottom:18px;animation:slide .35s ease}
+.qcard .ptab{position:absolute;top:-13px;right:16px;width:auto;height:28px;padding:0 10px;font-size:13px}
+.qcard h2{font-size:clamp(22px,3.4vw,28px);line-height:1.25;font-weight:600}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.answers{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ans{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);min-height:52px;transition:border-color .2s,opacity .2s}
+.ans:hover:not(:disabled){border-color:var(--ink)}
+.ans:disabled{cursor:default}
+.ans .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:14px}
+.ans .t{padding:1px 3px;border-radius:3px;background-image:linear-gradient(var(--hl),var(--hl));background-repeat:no-repeat;background-size:0 100%;transition:background-size .5s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone;--hl:transparent}
+.ans.ok{border-color:var(--ok)}.ans.ok .t{--hl:var(--fok);background-size:100% 100%;color:#111}.ans.ok .k{background:var(--ok);color:#fff}
+.ans.ko{border-color:var(--ko)}.ans.ko .t{--hl:var(--fko);background-size:100% 100%;color:#111;text-decoration:line-through}.ans.ko .k{background:var(--ko);color:#fff}
+.ans.dim{opacity:.5}
+.fb{margin-top:18px;padding:18px;border-radius:6px;background:var(--soft)}
+.fb h3{font-size:22px;margin-bottom:6px}
+.fb p{margin:6px 0}
+.qfoot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.qfoot .in{max-width:760px;margin:0 auto;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.qfoot .btn{flex:1 1 180px;max-width:300px}
+.score{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(64px,13vw,96px);font-weight:700;line-height:1;margin:10px 0 6px}
+.marks{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}
+.marks span{width:30px;height:30px;border-radius:4px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.marks .m1{background:var(--ok)}.marks .m0{background:var(--ko)}
+.missed{list-style:none;padding:0;margin:10px 0 0}
+.missed li{padding:12px 0;border-top:1px solid var(--line)}
+.missed p{margin:2px 0}
+.sheet{background:rgba(10,12,16,.55);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,4vh) 12px}
+.fiche{width:min(100%,700px);margin-bottom:24px}
+.fiche h2{font-size:clamp(26px,4vw,34px);margin:6px 0 16px;padding-right:44px}
+.fiche .x{position:absolute;top:12px;right:12px}
+.fs{margin:0 0 18px}
+.fs h4{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--red)}
+.fs p{margin:0}
+.quote{font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.5;border-left:3px solid var(--margin);padding-left:12px}
+.quote.v{font-style:italic}
+.pit{background:linear-gradient(transparent 58%,var(--hlp) 58%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dlg{background:rgba(10,12,16,.55);display:grid;place-items:center;padding:16px}
+.dlg .box{width:min(100%,420px);background:var(--card);border-radius:8px;padding:22px;border:1px solid var(--line)}
+.dlg h3{font-size:24px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;max-width:calc(100% - 32px)}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px}
+</style>
+<div class="ov" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qz-title" hidden>
+  <div class="qbar"><div class="in">
+    <button class="x" data-act="quit" aria-label="Quitter la séance">×</button>
+    <div><div id="qz-title" style="font-weight:600;font-size:14px;margin-bottom:4px"></div><div class="prog"><i id="qz-prog"></i></div></div>
+    <span class="cnt" id="qz-cnt"></span>
+  </div></div>
+  <div class="qin" id="qz-body"></div>
+  <div class="qfoot" id="qz-foot" hidden><div class="in" id="qz-foot-in"></div></div>
+</div>
+<div class="ov sheet" id="fiche" role="dialog" aria-modal="true" aria-labelledby="fi-title" hidden>
+  <article class="bristol fiche" id="fi-card"></article>
+</div>
+<div class="ov dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" hidden>
+  <div class="box"><h3 id="dlg-t"></h3><p id="dlg-p" class="muted"></p><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" id="dlg-no">Annuler</button><button class="btn primary" id="dlg-ok">Confirmer</button></div></div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<footer><div class="wrap muted" id="foot">Capa'Droit · outil de révision pour la Capacité en droit · seuls les textes publiés font foi.</div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const INTERVALS = [0, 1, 3, 7, 14, 30, 60], MAXB = 6, LKEY = 'capadroit.v1';
+const POSTIT = {indigo:'#9cc0ff', violet:'#c9b0ff', sky:'#86d6f7', teal:'#86e3cc', rose:'#ffa8c5', amber:'#ffd36b', green:'#b2ea86'};
+const VIEWS = ['aujourdhui', 'chapitres', 'erreurs', 'reglages'];
+let C = {meta:{}, chapters:[], fiches:[], questions:[]}, QBY = {}, FBY = {}, CBY = {};
+let S = fresh(), remote = null, writing = false, dirty = false, tmr = null, retried = false;
+let Z = null, lastFocus = null;
+
+function fresh() { return {v:1, upd:0, p:{}, d:{}, s:{count:7, rh:'19:00'}}; }
+function normalize(o) {
+  const f = fresh();
+  if (!o || typeof o !== 'object') return f;
+  return {v:1, upd:+o.upd || 0, p:(o.p && typeof o.p === 'object') ? o.p : {}, d:(o.d && typeof o.d === 'object') ? o.d : {}, s:Object.assign(f.s, o.s || {})};
+}
+const pad = n => String(n).padStart(2, '0');
+const ds = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => ds(new Date());
+const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ds(d); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pc = ch => POSTIT[ch && ch.color] || '#ffd36b';
+const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
+
+/* ---------- enregistrement ---------- */
+function loadLocal() { try { const r = localStorage.getItem(LKEY); if (r) return normalize(JSON.parse(r)); } catch (e) {} return null; }
+function saveLocal() { try { localStorage.setItem(LKEY, JSON.stringify(S)); } catch (e) {} }
+function persist() { S.upd = Date.now(); saveLocal(); if (remote) { dirty = true; clearTimeout(tmr); tmr = setTimeout(flush, 1200); } }
+async function flush() {
+  if (!remote || writing || !dirty) return;
+  writing = true; dirty = false; let delay = 800;
+  try { await remote.set(JSON.parse(JSON.stringify(S))); retried = false; setSync(true); }
+  catch (e) {
+    if (e && e.code === 'unavailable' && !retried) { retried = true; dirty = true; delay = 1500 + Math.random() * 1500; }
+    else { remote = null; setSync(false); }
+  } finally { writing = false; if (dirty && remote) { clearTimeout(tmr); tmr = setTimeout(flush, delay); } }
+}
+function setSync(on) {
+  const el = $('#sync');
+  el.classList.toggle('on', on);
+  el.querySelector('span').textContent = on
+    ? 'Synchronisée avec ton compte Claude : tu la retrouves sur tous tes appareils.'
+    : 'Enregistrée dans ce navigateur uniquement. Pense à la copier de temps en temps.';
+}
+function timeout(p, ms) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({code:'timeout'}), ms))]); }
+async function connect() {
+  const cl = window.claude;
+  if (!cl || typeof cl.use !== 'function') return setSync(false);
+  try {
+    const [user, db] = await Promise.all([cl.use('user'), cl.use('db')]);
+    if (!user || !db) return setSync(false);
+    const id = await user.id();
+    if (!id) return setSync(false);
+    const ref = db.doc('data/users/' + id + '/capadroit');
+    const snap = await timeout(ref.get(), 10000);
+    const r = snap && snap.exists ? JSON.parse(JSON.stringify(snap.data())) : null;
+    if (r && (+r.upd || 0) > S.upd) { S = normalize(r); saveLocal(); renderAll(); }
+    remote = ref; setSync(true);
+    if (S.upd && (!r || (+r.upd || 0) < S.upd)) { dirty = true; flush(); }
+  } catch (e) { setSync(false); }
+}
+
+/* ---------- répétition espacée & statistiques ---------- */
+function record(qid, ok) {
+  const t = today();
+  const p = S.p[qid] || (S.p[qid] = {b:0, due:t, n:0, ok:0, last:0, err:false});
+  p.n++; p.last = Date.now();
+  if (ok) { p.ok++; p.b = Math.min(p.b + 1, MAXB); p.err = false; p.due = addDays(t, INTERVALS[p.b]); }
+  else { p.b = 0; p.err = true; p.due = addDays(t, 1); }
+  const d = S.d[t] || (S.d[t] = {a:0, c:0, done:false});
+  d.a++; if (ok) d.c++;
+  persist();
+}
+function markDone() { const t = today(); (S.d[t] || (S.d[t] = {a:0, c:0, done:false})).done = true; persist(); }
+const box = id => (S.p[id] && S.p[id].b) || 0;
+const seenQ = id => !!(S.p[id] && S.p[id].n);
+const mastery = qs => qs.length ? qs.reduce((s, q) => s + box(q.id) / MAXB, 0) / qs.length : 0;
+const dueIds = () => Object.keys(S.p).filter(id => QBY[id] && S.p[id].n && S.p[id].due <= today());
+const errIds = () => Object.keys(S.p).filter(id => QBY[id] && S.p[id].err).sort((a, b) => S.p[b].last - S.p[a].last);
+const doneSet = () => new Set(Object.keys(S.d).filter(k => S.d[k].done));
+function streak() {
+  const set = doneSet(); let cur = today();
+  if (!set.has(cur)) { cur = addDays(cur, -1); if (!set.has(cur)) return 0; }
+  let n = 0; while (set.has(cur)) { n++; cur = addDays(cur, -1); }
+  return n;
+}
+function best() {
+  const days = [...doneSet()].sort(); let b = 0, run = 0, prev = null;
+  for (const k of days) { run = prev && addDays(prev, 1) === k ? run + 1 : 1; b = Math.max(b, run); prev = k; }
+  return b;
+}
+const doneToday = () => !!(S.d[today()] && S.d[today()].done);
+const qIn = cid => C.questions.filter(q => q.chapterID === cid);
+const fIn = cid => C.fiches.filter(f => f.chapterID === cid);
+
+/* ---------- composition des quiz ---------- */
+function buildDaily() {
+  const size = Math.min(10, Math.max(5, +S.s.count || 7)), t = today();
+  const due = C.questions.filter(q => seenQ(q.id) && S.p[q.id].due <= t)
+    .sort((a, b) => box(a.id) - box(b.id) || S.p[a.id].due.localeCompare(S.p[b.id].due));
+  const fresh = C.questions.filter(q => !seenQ(q.id));
+  const keep = Math.min(2, fresh.length);
+  let sel = due.slice(0, Math.max(size - keep, 0));
+  sel = sel.concat(fresh.slice(0, size - sel.length));
+  if (sel.length < size) {
+    const chosen = new Set(sel.map(q => q.id));
+    sel = sel.concat(shuffle(C.questions.filter(q => !chosen.has(q.id))).sort((a, b) => box(a.id) - box(b.id)).slice(0, size - sel.length));
+  }
+  return shuffle(sel);
+}
+const buildChapter = cid => shuffle(shuffle(qIn(cid)).sort((a, b) => box(a.id) - box(b.id)).slice(0, 10));
+const buildErrors = () => shuffle(errIds().slice(0, 15).map(id => QBY[id]));
+
+/* ---------- quiz ---------- */
+function startQuiz(mode, qs, title) {
+  if (!qs.length) return toast('Rien à réviser pour le moment.');
+  Z = {mode, title, items: qs.map(q => { const o = shuffle(q.options.map((_, i) => i)); return {q, opts: o.map(i => q.options[i]), good: o.indexOf(q.answerIndex)}; }), i:0, sel:null, phase:'ans', score:0, res:[]};
+  lastFocus = document.activeElement;
+  $('#quiz').hidden = false; document.body.style.overflow = 'hidden';
+  $('#qz-title').textContent = title;
+  renderQ();
+}
+function renderQ() {
+  const it = Z.items[Z.i], ch = CBY[it.q.chapterID];
+  $('#qz-cnt').textContent = `${Z.i + 1}/${Z.items.length}`;
+  $('#qz-prog').style.width = (Z.i / Z.items.length * 100) + '%';
+  $('#qz-body').innerHTML = `<article class="bristol qcard"><span class="ptab" style="--pc:${pc(ch)}">${esc(ch ? ch.title : '')}</span><h2 id="qz-q">${esc(it.q.prompt)}</h2></article>
+    <ol class="answers" aria-labelledby="qz-q">${it.opts.map((o, k) => `<li><button class="ans" data-k="${k}"><span class="k">${'ABCD'[k] || k + 1}</span><span class="t">${esc(o)}</span></button></li>`).join('')}</ol>
+    <div id="qz-fb" aria-live="polite"></div>`;
+  $('#qz-foot').hidden = true;
+  $('#quiz').scrollTop = 0;
+  const first = $('#qz-body .ans'); if (first) first.focus({preventScroll:true});
+}
+function choose(k) {
+  if (!Z || Z.phase !== 'ans') return;
+  const it = Z.items[Z.i], ok = k === it.good;
+  Z.sel = k; Z.phase = 'rev'; Z.res.push(ok); if (ok) Z.score++;
+  record(it.q.id, ok);
+  document.querySelectorAll('#qz-body .ans').forEach((b, i) => { b.disabled = true; b.classList.add(i === it.good ? 'ok' : i === k ? 'ko' : 'dim'); });
+  $('#qz-prog').style.width = ((Z.i + 1) / Z.items.length * 100) + '%';
+  $('#qz-fb').innerHTML = `<div class="fb"><h3>${ok ? 'Bonne réponse !' : 'Pas tout à fait…'}</h3>
+    ${ok ? '' : `<p><strong>Bonne réponse :</strong> ${esc(it.opts[it.good])}</p>`}<p>${esc(it.q.explanation)}</p></div>`;
+  const last = Z.i === Z.items.length - 1;
+  $('#qz-foot-in').innerHTML = `<button class="btn" data-act="fiche" data-id="${esc(it.q.ficheID)}">Voir la fiche</button><button class="btn primary" data-act="next" id="qz-next">${last ? 'Voir mon résultat' : 'Continuer'}</button>`;
+  $('#qz-foot').hidden = false;
+  $('#qz-next').focus({preventScroll:true});
+  $('#qz-fb').scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+function next() {
+  if (!Z || Z.phase !== 'rev') return;
+  if (Z.i + 1 < Z.items.length) { Z.i++; Z.sel = null; Z.phase = 'ans'; renderQ(); } else summary();
+}
+function summary() {
+  Z.phase = 'end';
+  if (Z.mode === 'daily') markDone();
+  const n = Z.items.length, r = Z.score / n, sk = streak();
+  const title = r === 1 ? 'Sans faute !' : r >= .8 ? 'Excellent travail' : r >= .5 ? 'Bien joué' : 'Chaque erreur est une leçon';
+  const msg = r === 1 ? 'Ces notions reviendront plus tard pour s\'ancrer durablement.' : r >= .5 ? 'Les questions manquées reviendront bientôt : la répétition espacée fait le travail.' : 'Relis les fiches des questions manquées : elles reviendront dès demain.';
+  const missed = Z.items.filter((_, i) => !Z.res[i]);
+  $('#qz-cnt').textContent = `${n}/${n}`;
+  $('#qz-prog').style.width = '100%';
+  $('#qz-body').innerHTML = `<p class="muted" style="margin:0">${esc(Z.title)} terminé</p>
+    <div class="score">${Z.score}/${n}</div><h2 style="font-size:clamp(26px,4vw,34px)">${title}</h2><p class="muted">${msg}</p>
+    <div class="marks" aria-label="${Z.score} bonnes réponses sur ${n}">${Z.res.map(ok => `<span class="m${ok ? 1 : 0}">${ok ? '✓' : '✗'}</span>`).join('')}</div>
+    ${Z.mode === 'daily' ? `<div class="streak" style="flex-direction:row;align-items:center"><div class="sk-num" style="font-size:44px">${sk}</div><div><strong>${sk > 1 ? 'jours d\'affilée' : 'jour d\'affilée'}</strong><br><span class="muted">Reviens demain pour prolonger ta série.</span></div></div>` : ''}
+    ${missed.length ? `<h3 style="font-size:22px;margin-top:26px">À retravailler</h3><ul class="missed">${missed.map(it => `<li><p><strong>${esc(it.q.prompt)}</strong></p><p style="color:var(--ok)">${esc(it.q.options[it.q.answerIndex])}</p><button class="linkbtn" data-act="fiche" data-id="${esc(it.q.ficheID)}">Revoir la fiche</button></li>`).join('')}</ul><p class="muted" style="font-size:14px">Ces questions sont ajoutées à ta liste d'erreurs.</p>` : ''}`;
+  $('#qz-foot-in').innerHTML = `<button class="btn primary" data-act="close" id="qz-close">Terminer</button>`;
+  $('#qz-foot').hidden = false; $('#quiz').scrollTop = 0; $('#qz-close').focus({preventScroll:true});
+  renderAll();
+}
+async function quit() {
+  if (!Z) return;
+  const mid = Z.phase !== 'end' && (Z.i > 0 || Z.phase === 'rev');
+  if (mid && !(await ask('Quitter la séance ?', Z.mode === 'daily' ? 'Tes réponses sont enregistrées, mais le Quiz du Jour ne sera pas validé pour ta série.' : 'Tes réponses déjà données sont enregistrées.', 'Quitter'))) return;
+  closeQuiz();
+}
+function closeQuiz() {
+  Z = null; $('#quiz').hidden = true; $('#qz-foot').hidden = true; document.body.style.overflow = '';
+  renderAll(); if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+/* ---------- fiches ---------- */
+let ficheFocus = null;
+function openFiche(id) {
+  const f = FBY[id]; if (!f) return;
+  const ch = CBY[f.chapterID], r = f.reference;
+  ficheFocus = document.activeElement;
+  $('#fi-card').innerHTML = `<button class="x" data-act="fclose" aria-label="Fermer la fiche">×</button>
+    <span class="chip" style="background:${pc(ch)};color:#15171c">${esc(ch ? ch.title : '')}</span>
+    <h2 id="fi-title">${esc(f.title)}</h2>
+    <div class="fs"><h4>Définition</h4><p>${esc(f.definition)}</p></div>
+    <div class="fs"><h4>${esc(r.reference)}${r.verbatim ? '' : ' · résumé'}</h4><p class="quote${r.verbatim ? ' v' : ''}">${r.verbatim ? '« ' + esc(r.text) + ' »' : esc(r.text)}</p></div>
+    <div class="fs"><h4>Exemple concret</h4><p>${esc(f.example)}</p></div>
+    <div class="fs"><h4>Piège à éviter</h4><p><span class="pit">${esc(f.pitfall)}</span></p></div>
+    <p style="font-size:14px;margin:0"><a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener">Vérifier le texte en vigueur sur Légifrance</a></p>`;
+  $('#fiche').hidden = false; $('#fiche').scrollTop = 0; document.body.style.overflow = 'hidden';
+  $('#fi-card .x').focus({preventScroll:true});
+}
+function closeFiche() {
+  $('#fiche').hidden = true; if ($('#quiz').hidden) document.body.style.overflow = '';
+  if (ficheFocus && ficheFocus.focus) ficheFocus.focus();
+}
+
+/* ---------- boîte de dialogue & messages ---------- */
+function ask(t, p, okLabel) {
+  return new Promise(res => {
+    $('#dlg-t').textContent = t; $('#dlg-p').textContent = p; $('#dlg-ok').textContent = okLabel || 'Confirmer';
+    $('#dlg').hidden = false; $('#dlg-no').focus();
+    const done = v => { $('#dlg').hidden = true; $('#dlg-ok').onclick = $('#dlg-no').onclick = null; res(v); };
+    $('#dlg-ok').onclick = () => done(true); $('#dlg-no').onclick = () => done(false);
+  });
+}
+let toastT = null;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3200); }
+
+/* ---------- vues ---------- */
+function renderToday() {
+  const d = new Date(), h = d.getHours();
+  const txt = d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+  $('#today-date').textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
+  $('#greet').textContent = h >= 5 && h < 12 ? 'Bonjour ! Un peu de droit pour bien commencer ?' : h >= 12 && h < 18 ? 'Une petite pause juridique ?' : 'Bonsoir ! On révise avant de dormir ?';
+  const n = Math.min(10, Math.max(5, +S.s.count || 7)), done = doneToday();
+  $('#qd-title').textContent = done ? 'Quiz du jour terminé' : 'Le Quiz du Jour';
+  $('#qd-meta').textContent = done ? 'Bravo, ta série est à l\'abri pour aujourd\'hui. Tu peux faire une séance bonus.' : `${n} questions · environ ${Math.max(2, Math.round(n / 2))} minutes`;
+  $('#qd-start').textContent = done ? 'Séance bonus' : 'Commencer';
+  const nd = dueIds().length, nn = C.questions.filter(q => !seenQ(q.id)).length;
+  $('#qd-due').textContent = `${nd} à réviser`; $('#qd-new').textContent = plural(nn, 'nouvelle', 'nouvelles');
+  const vf = C.fiches.filter(f => f.reference.verbatim);
+  if (vf.length) {
+    const key = today().split('-').reduce((a, b) => a * 31 + +b, 7), f = vf[key % vf.length];
+    $('#aod').innerHTML = `<b>Article du jour · ${esc(f.reference.reference)}</b><q>${esc(f.reference.text)}</q><button class="linkbtn" data-act="fiche" data-id="${esc(f.id)}">Lire la fiche « ${esc(f.title)} »</button>`;
+  }
+  const sk = streak(), bst = best();
+  $('#sk-num').textContent = sk;
+  $('#sk-lbl').textContent = sk > 1 ? 'jours d\'affilée' : 'jour d\'affilée';
+  $('#flame').setAttribute('fill', sk ? '#a3121a' : '#9aa1ad');
+  $('#sk-sub').textContent = done ? `Objectif du jour atteint. Record : ${plural(bst, 'jour', 'jours')}.` : sk ? `Fais ton quiz aujourd'hui pour garder ta série. Record : ${plural(bst, 'jour', 'jours')}.` : 'Un quiz par jour suffit pour lancer ta série.';
+  const set = doneSet(), t = today(), dow = (pd(t).getDay() + 6) % 7, start = addDays(t, -dow - 28);
+  let cells = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(x => `<span class="h">${x}</span>`).join('');
+  for (let i = 0; i < 35; i++) { const k = addDays(start, i); cells += `<span class="${set.has(k) ? 'done ' : ''}${k === t ? 'now ' : ''}${k > t ? 'fut' : ''}" title="${pd(k).toLocaleDateString('fr-FR', {day:'numeric', month:'long'})}"></span>`; }
+  $('#cal').innerHTML = cells;
+  const ne = errIds().length;
+  $('#errshort').innerHTML = ne ? `<div class="errshort"><span><strong>${plural(ne, 'question', 'questions')}</strong> à retravailler dans ta liste d'erreurs</span><a class="btn" href="#erreurs">Réviser mes erreurs</a></div>` : '';
+  $('#mastery').innerHTML = C.chapters.map(ch => {
+    const qs = qIn(ch.id), m = Math.round(mastery(qs) * 100);
+    return `<div class="mrow" style="--pc:${pc(ch)}"><span class="ptab">${ch.order}</span><div><h4>${esc(ch.title)}</h4><div class="meter"><div class="mbar"><i style="width:${m}%"></i></div><span class="pct">${m} %</span></div></div><button class="btn" data-act="train" data-id="${esc(ch.id)}">S'entraîner<span> sur ce chapitre</span></button></div>`;
+  }).join('');
+}
+function renderChapters() {
+  const q = $('#search').value.trim().toLowerCase();
+  const all = C.questions, acq = all.filter(x => box(x.id) >= 4).length;
+  $('#ch-sum').textContent = `${acq} notions acquises sur ${all.length} · ${C.fiches.length} fiches`;
+  if (q) {
+    const hits = C.fiches.filter(f => [f.title, f.definition, f.reference.reference, f.reference.text, f.example, f.pitfall].join(' ').toLowerCase().includes(q));
+    $('#chlist').innerHTML = hits.length ? `<ul class="flist results">${hits.map(f => `<li><button data-act="fiche" data-id="${esc(f.id)}"><span><strong>${esc(f.title)}</strong><br><span class="muted">${esc(CBY[f.chapterID] ? CBY[f.chapterID].title : '')}</span></span><small>${esc(f.reference.reference)}</small></button></li>`).join('')}</ul>` : `<div class="empty"><h3>Aucune fiche trouvée</h3><p class="muted">Essaie un autre mot : « usufruit », « tutelle », « traité »…</p></div>`;
+    return;
+  }
+  $('#chlist').innerHTML = `<div class="cgrid">${C.chapters.map(ch => {
+    const qs = qIn(ch.id), fs = fIn(ch.id), m = Math.round(mastery(qs) * 100);
+    const seen = qs.filter(x => seenQ(x.id)).length, ac = qs.filter(x => box(x.id) >= 4).length, er = qs.filter(x => S.p[x.id] && S.p[x.id].err).length;
+    return `<article class="ccard" style="--pc:${pc(ch)}"><span class="ptab">Chapitre ${ch.order}</span><h3>${esc(ch.title)}</h3><p class="sub muted">${esc(ch.subtitle)}</p>
+      <div class="meter"><div class="mbar"><i style="width:${m}%"></i></div><span class="pct">${m} %</span></div>
+      <p class="stats muted">${seen}/${qs.length} questions vues · ${plural(ac, 'acquise', 'acquises')}${er ? ` · ${plural(er, 'erreur', 'erreurs')}` : ''}</p>
+      <div class="cact"><button class="btn primary" data-act="train" data-id="${esc(ch.id)}">S'entraîner</button></div>
+      <details class="fl"><summary>${plural(fs.length, 'fiche', 'fiches')} « Clés de compréhension »</summary><ul class="flist">${fs.map(f => `<li><button data-act="fiche" data-id="${esc(f.id)}"><span>${esc(f.title)}</span><small>${esc(f.reference.reference)}</small></button></li>`).join('')}</ul></details></article>`;
+  }).join('')}</div>`;
+}
+function renderErrors() {
+  const ids = errIds(), n = ids.length;
+  const te = $('#tab-err'); te.hidden = !n; te.textContent = n;
+  if (!n) { $('#errview').innerHTML = `<div class="empty"><h3>Aucune erreur à revoir</h3><p class="muted">Les questions ratées apparaîtront ici jusqu'à ce que tu y répondes correctement.</p></div>`; return; }
+  $('#errview').innerHTML = `<div class="ehead"><div><strong>${plural(n, 'question', 'questions')} à retravailler</strong><span>Une bonne réponse retire la question de cette liste.</span></div><button class="btn primary" data-act="errors">Réviser mes erreurs</button></div>
+    <ul class="elist">${ids.map(id => { const q = QBY[id], ch = CBY[q.chapterID], d = new Date(S.p[id].last);
+      return `<li style="--pc:${pc(ch)}"><div><span class="tag">${esc(ch ? ch.title : '')}</span><p><strong>${esc(q.prompt)}</strong></p><p class="muted" style="font-size:14px">Ratée le ${d.toLocaleDateString('fr-FR', {day:'numeric', month:'long'})}</p></div><button class="btn" data-act="fiche" data-id="${esc(q.ficheID)}">Revoir la fiche</button></li>`; }).join('')}</ul>`;
+}
+function renderSettings() {
+  const n = Math.min(10, Math.max(5, +S.s.count || 7));
+  $('#seg').innerHTML = [5, 6, 7, 8, 9, 10].map(k => `<button data-act="count" data-n="${k}" aria-pressed="${k === n}">${k}</button>`).join('');
+  if (document.activeElement !== $('#rh')) $('#rh').value = S.s.rh || '19:00';
+  $('#gcal').href = gcalUrl();
+  $('#about').textContent = `Contenu v${C.meta.version || '1.0'} du ${C.meta.updatedAt || ''} : ${C.chapters.length} chapitres, ${C.fiches.length} fiches, ${C.questions.length} questions de droit civil et d'organisation juridictionnelle.`;
+}
+function renderAll() { if (!C.chapters.length) return; renderToday(); renderChapters(); renderErrors(); renderSettings(); }
+function route() {
+  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'aujourdhui';
+  VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v || !C.chapters.length; });
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+
+/* ---------- rappel agenda ---------- */
+function nextStart() {
+  const [hh, mm] = (S.s.rh || '19:00').split(':').map(Number), d = new Date();
+  d.setHours(hh, mm, 0, 0); if (d <= new Date()) d.setDate(d.getDate() + 1);
+  return d;
+}
+const stamp = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+function ics() {
+  const s = nextStart(), u = new Date();
+  const utc = `${u.getUTCFullYear()}${pad(u.getUTCMonth() + 1)}${pad(u.getUTCDate())}T${pad(u.getUTCHours())}${pad(u.getUTCMinutes())}${pad(u.getUTCSeconds())}Z`;
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CapaDroit//FR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:capadroit-${u.getTime()}@capadroit`, `DTSTAMP:${utc}`, `DTSTART:${stamp(s)}`, 'DURATION:PT10M', 'RRULE:FREQ=DAILY', 'SUMMARY:Quiz du jour Capa\'Droit', 'DESCRIPTION:Quelques questions pour ancrer les bases du droit.', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Quiz du jour Capa\'Droit', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+}
+function gcalUrl() {
+  const s = nextStart(), e = new Date(s.getTime() + 10 * 60000);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Quiz du jour Capa\'Droit') + `&dates=${stamp(s)}/${stamp(e)}&ctz=Europe/Paris&recur=` + encodeURIComponent('RRULE:FREQ=DAILY') + '&details=' + encodeURIComponent('Quelques questions pour ancrer les bases du droit.');
+}
+async function save(filename, data, mime) {
+  const cl = window.claude;
+  if (cl && typeof cl.use === 'function') {
+    const dl = await cl.use('downloads');
+    if (!dl) return false;
+    try { await dl.save({filename, data}); }
+    catch (e) { if (e && e.code !== 'declined') toast('Le téléchargement n\'est pas disponible ici.'); }
+    return true;
+  }
+  try {
+    const url = URL.createObjectURL(new Blob([data], {type: mime})), a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500); return true;
+  } catch (e) { return false; }
+}
+async function checkDownloads() {
+  const cl = window.claude;
+  if (!cl || typeof cl.use !== 'function') return;
+  if (!(await cl.use('downloads'))) { $('#ics-btn').hidden = true; $('#exp-btn').hidden = true; }
+}
+
+/* ---------- événements ---------- */
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-act],[data-k]'); if (!b) return;
+  if (b.dataset.k !== undefined && b.classList.contains('ans')) return choose(+b.dataset.k);
+  const a = b.dataset.act, id = b.dataset.id;
+  if (a === 'daily') startQuiz('daily', buildDaily(), doneToday() ? 'Séance bonus' : 'Quiz du jour');
+  else if (a === 'train') startQuiz('chapter', buildChapter(id), CBY[id] ? CBY[id].title : 'Entraînement');
+  else if (a === 'errors') startQuiz('errors', buildErrors(), 'Révision des erreurs');
+  else if (a === 'next') next();
+  else if (a === 'quit') quit();
+  else if (a === 'close') closeQuiz();
+  else if (a === 'fiche') openFiche(id);
+  else if (a === 'fclose') closeFiche();
+  else if (a === 'count') { S.s.count = +b.dataset.n; persist(); renderAll(); }
+  else if (a === 'ics') { if (!(await save('rappel-capadroit.ics', ics(), 'text/calendar'))) toast('Utilise plutôt le bouton Google Agenda.'); }
+  else if (a === 'copy') { try { await navigator.clipboard.writeText(JSON.stringify(S)); toast('Progression copiée.'); } catch (e) { $('#imp').value = JSON.stringify(S); $('#imp').closest('details').open = true; $('#imp').select(); toast('Copie bloquée : sélectionne le texte affiché.'); } }
+  else if (a === 'export') { if (!(await save(`capadroit-progression-${today()}.json`, JSON.stringify(S, null, 1), 'application/json'))) toast('Utilise plutôt le bouton Copier.'); }
+  else if (a === 'import') {
+    let o; try { o = JSON.parse($('#imp').value); } catch (e) { return toast('Ce texte n\'est pas une sauvegarde valide.'); }
+    if (!o || o.v !== 1 || typeof o.p !== 'object') return toast('Ce texte n\'est pas une sauvegarde Capa\'Droit.');
+    if (await ask('Remplacer ta progression ?', 'La progression actuelle de cet appareil sera remplacée par la sauvegarde importée.', 'Remplacer')) { S = normalize(o); persist(); renderAll(); $('#imp').value = ''; toast('Sauvegarde importée.'); }
+  } else if (a === 'reset') {
+    if (await ask('Réinitialiser la progression ?', 'Ta série, ta maîtrise par chapitre et ta liste d\'erreurs seront effacées. C\'est définitif.', 'Tout effacer')) { S.p = {}; S.d = {}; persist(); renderAll(); toast('Progression réinitialisée.'); }
+  }
+});
+$('#fiche').addEventListener('click', e => { if (e.target.id === 'fiche') closeFiche(); });
+$('#search').addEventListener('input', renderChapters);
+$('#rh').addEventListener('change', e => { if (/^\d{2}:\d{2}$/.test(e.target.value)) { S.s.rh = e.target.value; persist(); renderSettings(); } });
+document.addEventListener('keydown', e => {
+  if (!$('#dlg').hidden) { if (e.key === 'Escape') $('#dlg-no').click(); return; }
+  if (!$('#fiche').hidden) { if (e.key === 'Escape') closeFiche(); return; }
+  if (!Z) return;
+  if (e.key === 'Escape') return quit();
+  if (Z.phase === 'ans') { const k = '1234'.indexOf(e.key) > -1 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase()); if (k > -1 && k < Z.items[Z.i].opts.length && e.key.length === 1) { e.preventDefault(); choose(k); } }
+  else if (Z.phase === 'rev' && (e.key === 'Enter' || e.key === 'ArrowRight') && !(e.target.closest && e.target.closest('[data-act="fiche"]'))) { e.preventDefault(); next(); }
+});
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) renderAll(); });
+
+/* ---------- démarrage ---------- */
+async function boot() {
+  const local = loadLocal(); if (local) S = local;
+  route();
+  try {
+    const res = await fetch('contenu.json');
+    if (!res.ok) throw new Error(res.status);
+    for (const r of await res.json()) {
+      if (r.t === 'meta') C.meta = r;
+      else if (r.t === 'chapter') C.chapters.push(r);
+      else if (r.t === 'fiche') C.fiches.push(r);
+      else if (r.t === 'question') C.questions.push(r);
+    }
+    C.chapters.sort((a, b) => a.order - b.order);
+    C.questions.forEach(q => { QBY[q.id] = q; }); C.fiches.forEach(f => { FBY[f.id] = f; }); C.chapters.forEach(c => { CBY[c.id] = c; });
+    $('#loading').hidden = true;
+    route(); renderAll();
+  } catch (e) {
+    $('#loading').textContent = 'Impossible de charger les fiches. Vérifie ta connexion puis recharge la page.';
+  }
+  connect(); checkDownloads();
+}
+boot();
+}
+</script>
+</body>
+</html>
